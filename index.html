@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>For Akki</title>
+    <meta
+      name="description"
+      content="A moonlit romantic website made especially for Akki."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"
+    ></script>
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <div class="orb orb-one" aria-hidden="true"></div>
+    <div class="orb orb-two" aria-hidden="true"></div>
+    <div class="orb orb-three" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <a class="brand" href="#hero">Akki Afterglow</a>
+      <nav class="nav">
+        <a href="#letter">Letter</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#cake">Vows</a>
+        <a href="#surprise">Final Note</a>
+      </nav>
+    </header>
+
+    <button class="music-toggle hidden" id="music-toggle" type="button" aria-pressed="false">
+      <span class="music-toggle-label">Play Song</span>
+    </button>
+
+    <main>
+      <section class="hero section" id="hero">
+        <div class="floating-hearts" id="floating-hearts" aria-hidden="true"></div>
+
+        <div class="hero-copy reveal">
+          <p class="eyebrow">A little universe for you</p>
+          <h1 class="hero-title">
+            Meri jaan,
+            <span id="hero-name">Akki</span>
+          </h1>
+          <p class="hero-text" id="hero-subtitle"></p>
+
+          <div class="hero-actions">
+            <a class="button primary" href="#letter">Read My Heart</a>
+            <a class="button ghost" href="#surprise">Open the Ending</a>
+          </div>
+
+          <div class="hero-meta">
+            <div class="meta-card">
+              <span class="meta-label">For</span>
+              <strong id="meta-name">Akki</strong>
+            </div>
+            <div class="meta-card">
+              <span class="meta-label">Since</span>
+              <strong id="meta-date">Forever</strong>
+            </div>
+            <div class="meta-card">
+              <span class="meta-label">Mood</span>
+              <strong>Warm + Filmy + Yours</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section reveal" id="letter">
+        <div class="section-heading">
+          <p class="eyebrow">For your heart</p>
+          <h2>To the girl I keep choosing</h2>
+        </div>
+
+        <article class="panel letter-card">
+          <div id="letter-lines"></div>
+          <p class="letter-signoff" id="letter-signoff"></p>
+        </article>
+      </section>
+
+      <section class="section reveal" id="gallery">
+        <div class="section-heading">
+          <p class="eyebrow">Saved scenes</p>
+          <h2>Little visuals from our love story</h2>
+          <p class="section-copy">
+            In cards ko baad me hamari real photos, favorite screenshots, ya cutest memories se replace kar sakte ho.
+          </p>
+        </div>
+
+        <div class="gallery-grid" id="gallery-grid"></div>
+      </section>
+
+      <section class="section reveal" id="reasons">
+        <div class="section-heading">
+          <p class="eyebrow">Why you</p>
+          <h2>12 truths about why I fall for you</h2>
+        </div>
+
+        <div class="reason-stage">
+          <button class="circle-button" id="reason-prev" type="button" aria-label="Previous reason">
+            &#10094;
+          </button>
+          <article class="panel reason-card" id="reason-card"></article>
+          <button class="circle-button" id="reason-next" type="button" aria-label="Next reason">
+            &#10095;
+          </button>
+        </div>
+
+        <div class="reason-dots" id="reason-dots" aria-label="Reason selector"></div>
+      </section>
+
+      <section class="section reveal" id="cake">
+        <div class="section-heading">
+          <p class="eyebrow">Promise ritual</p>
+          <h2>Tap the seals and unlock my little vows</h2>
+          <p class="section-copy">Har seal ek chhota sa forever-type promise hold karti hai.</p>
+        </div>
+
+        <div class="cake-wrap panel">
+          <div class="candle-row" id="candle-row"></div>
+          <div class="cake-top"></div>
+          <div class="cake-icing"></div>
+          <div class="cake-body"></div>
+          <div class="wish-banner hidden" id="wish-banner">
+            Har promise ka center tum ho, Akki.
+          </div>
+        </div>
+      </section>
+
+      <section class="section reveal" id="games">
+        <div class="section-heading">
+          <p class="eyebrow">Playful pyaar</p>
+          <h2>Little games, big chemistry</h2>
+        </div>
+
+        <div class="tab-switcher">
+          <button class="tab-button active" type="button" data-tab="catch">Catch My Heart</button>
+          <button class="tab-button" type="button" data-tab="quiz">Us Quiz</button>
+        </div>
+
+        <div class="panel game-panel active" id="catch-panel">
+          <div class="game-intro">
+            <h3>Catch My Heart</h3>
+            <p>30 seconds me jitne love tokens pakad sako pakdo.</p>
+          </div>
+          <div class="game-stats">
+            <span>Score: <strong id="game-score">0</strong></span>
+            <span>Time: <strong id="game-time">30</strong>s</span>
+          </div>
+          <button class="button primary small" id="game-start" type="button">Start Game</button>
+          <div class="catch-board" id="catch-board" aria-live="polite"></div>
+          <p class="game-result" id="game-result"></p>
+        </div>
+
+        <div class="panel game-panel" id="quiz-panel">
+          <div class="quiz-shell" id="quiz-shell"></div>
+        </div>
+      </section>
+
+      <section class="section reveal" id="counter">
+        <div class="section-heading">
+          <p class="eyebrow">Still counting</p>
+          <h2>Time since my heart chose you</h2>
+        </div>
+
+        <div class="counter-grid" id="counter-grid"></div>
+        <p class="counter-note" id="counter-note"></p>
+      </section>
+
+      <section class="section reveal" id="surprise">
+        <div class="section-heading">
+          <p class="eyebrow">Final note</p>
+          <h2>One last confession before you go</h2>
+        </div>
+
+        <div class="surprise-wrap">
+          <button class="button danger pulse" id="surprise-button" type="button">
+            Open My Hidden Confession
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Made under a soft sky, with a full heart, for Akki.</p>
+    </footer>
+
+    <div class="modal hidden" id="gallery-modal" aria-hidden="true">
+      <div class="modal-backdrop" data-close-modal="gallery"></div>
+      <div class="modal-card gallery-modal-card">
+        <button class="modal-close" type="button" data-close-modal="gallery" aria-label="Close gallery modal">
+          &times;
+        </button>
+        <div id="gallery-modal-body"></div>
+      </div>
+    </div>
+
+    <div class="modal hidden" id="surprise-modal" aria-hidden="true">
+      <div class="modal-backdrop" data-close-modal="surprise"></div>
+      <div class="modal-card surprise-modal-card">
+        <button class="modal-close" type="button" data-close-modal="surprise" aria-label="Close surprise modal">
+          &times;
+        </button>
+        <p class="eyebrow">Confession unlocked</p>
+        <h2 id="surprise-title"></h2>
+        <p class="surprise-message" id="surprise-message"></p>
+        <button class="button ghost small" id="surprise-again" type="button">One More Time</button>
+      </div>
+    </div>
+
+    <div class="music-gate hidden" id="music-gate" aria-live="polite">
+      <p class="music-gate-title">A soft song is waiting for you</p>
+      <button class="button primary small" id="music-gate-button" type="button">
+        Tap To Start Music
+      </button>
+    </div>
+  </body>
+</html>
